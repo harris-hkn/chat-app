@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Buddy</title>
+<style>
+*{box-sizing:border-box} body{margin:auto;max-width:800px;background:#f6f6f0;color:#173632;font:16px/1.55 system-ui;padding:0 18px}
+header,form{background:#f6f6f0;padding:20px 0}header{border-bottom:1px solid #ccd7ce}
+h1{margin:0;font: bold 32px Georgia}small,label{font-size:13px;color:#42645a}
+main{min-height:54vh;padding:18px 0}article{border-radius:16px;padding:14px 20px;background:white;margin:14px 0;overflow-wrap:anywhere}
+.user{margin-left:15%;background:#d7eddf}p{white-space:pre-wrap;margin:4px 0}
+form{position:sticky;bottom:0;border-top:1px solid #ccd7ce}div{display:flex;gap:8px;margin-top:10px}
+input,select,button{border:1px solid #b5c8bf;border-radius:10px;padding:10px;font:inherit;background:white;color:inherit}
+select{font-size:14px}input{flex:1;min-width:0}button{background:#145946;color:white;cursor:pointer;padding:10px 20px}
+</style>
+</head>
+<body>
+<header><h1>Study Buddy</h1><small>Gemini · Last 20 exchanges in this browser</small></header>
+<main>
+<% if (!chats.length) { %>
+<h2>What are you studying today?</h2>
+<p>Try asking “How does inheritance work in C++?”</p>
+<% } %>
+<% for (const chat of chats) { %>
+<article class="user"><small>You</small><p><%= chat.user_prompt %></p></article>
+<article><small>Study Buddy · <%= chat.model %></small><p><%= chat.ai_response %></p></article>
+<% } %>
+</main>
+<form action="/new" method="post">
+<label for="model">Gemini model</label>
+<select id="model" name="model">
+<% for (const model of models) { %>
+<option value="<%= model %>" <%= model === selected ? 'selected' : '' %>><%= model %></option>
+<% } %>
+</select>
+<div><input name="prompt" aria-label="Question" placeholder="Ask a question" required maxlength="2000" autocomplete="off"><button>Send</button></div>
+</form>
+<script>
+window.scrollTo(0, document.body.scrollHeight);
+document.querySelector("form").onsubmit = () => {
+  document.querySelector("button").textContent = "Thinking…";
+};
+</script>
+</body>
+</html>
