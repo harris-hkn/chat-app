@@ -1,6 +1,7 @@
 # Study Buddy
 
-Live demo: Replace this line with the production URL from Vercel.
+Live demo: https://chat-app-two-kohl.vercel.app/
+
 
 A chat app extended from the [course starter](https://github.com/saqibbedar/WAD-324-TA/tree/main/Session-4/ai-app).
 
